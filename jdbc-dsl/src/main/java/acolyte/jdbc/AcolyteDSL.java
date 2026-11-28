@@ -6,7 +6,7 @@ import java.util.function.Function;
 import static acolyte.jdbc.Driver.Property;
 import static acolyte.jdbc.CompositeHandler.QueryHandler;
 
-import acolyte.jdbc.Java8CompositeHandler.ScalarQueryHandler;
+import acolyte.jdbc.DslCompositeHandler.ScalarQueryHandler;
 
 /**
  * Acolyte DSL for JDBC.
@@ -112,8 +112,8 @@ public final class AcolyteDSL {
      * }
      * </pre>
      */
-    public static final Java8CompositeHandler handleStatement =
-        new Java8CompositeHandler(null, null, null);
+    public static final DslCompositeHandler handleStatement =
+        new DslCompositeHandler(null, null, null);
 
     /**
      * Creates a new handler detecting all statements as queries
@@ -134,7 +134,7 @@ public final class AcolyteDSL {
      * }
      * </pre>
      */
-    public static Java8CompositeHandler handleQuery(QueryHandler h) {
+    public static DslCompositeHandler handleQuery(QueryHandler h) {
         return AcolyteDSL.handleStatement.
             withQueryDetection(".*").withQueryHandler(h);
     }
@@ -158,7 +158,7 @@ public final class AcolyteDSL {
      * }
      * </pre>
      */
-    public static Java8CompositeHandler handleQuery2(ScalarQueryHandler h) {
+    public static DslCompositeHandler handleQuery2(ScalarQueryHandler h) {
         return AcolyteDSL.handleStatement.
             withQueryDetection(".*").withQueryHandler2(h);
     }

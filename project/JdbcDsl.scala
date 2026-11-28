@@ -1,13 +1,13 @@
 import sbt._
 import Keys._
 
-class JdbcJava8(jdbcDriver: Project) {
+class JdbcDsl(jdbcDriver: Project) {
   import Dependencies._
 
   lazy val project =
-    Project(id = "jdbc-java8", base = file("jdbc-java8"))
+    Project(id = "jdbc-dsl", base = file("jdbc-dsl"))
       .settings(
-        name := "jdbc-java8",
+        name := "jdbc-dsl",
         // javacOptions in := Seq("-source", "1.8", "-target", "1.8"),
         Test / javacOptions ++= Seq("-Xlint:unchecked", "-Xlint:deprecation"),
         autoScalaLibrary := false,

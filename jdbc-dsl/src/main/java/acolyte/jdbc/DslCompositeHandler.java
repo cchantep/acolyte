@@ -9,8 +9,8 @@ import java.sql.SQLException;
 
 import acolyte.jdbc.StatementHandler.Parameter;
 
-public final class Java8CompositeHandler extends AbstractCompositeHandler {
-    Java8CompositeHandler(Pattern[] qd, QueryHandler qh, UpdateHandler uh) {
+public final class DslCompositeHandler extends AbstractCompositeHandler {
+    DslCompositeHandler(Pattern[] qd, QueryHandler qh, UpdateHandler uh) {
         super(qd, qh, uh);
     }
 
@@ -30,7 +30,7 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public Java8CompositeHandler withQueryDetection(String... pattern) {
+    public DslCompositeHandler withQueryDetection(String... pattern) {
         final Pattern[] ps = new Pattern[pattern.length];
 
         for (int i = 0; i < ps.length; i++) {
@@ -43,8 +43,8 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
     /**
      * {@inheritDoc}
      */
-    public Java8CompositeHandler withQueryDetection(Pattern... pattern) {
-        return new Java8CompositeHandler(pattern, this.queryHandler, this.updateHandler);
+    public DslCompositeHandler withQueryDetection(Pattern... pattern) {
+        return new DslCompositeHandler(pattern, this.queryHandler, this.updateHandler);
     }
 
     /**
@@ -66,8 +66,8 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public Java8CompositeHandler withQueryHandler(QueryHandler h) {
-        return new Java8CompositeHandler(this.queryDetection, h, this.updateHandler);
+    public DslCompositeHandler withQueryHandler(QueryHandler h) {
+        return new DslCompositeHandler(this.queryDetection, h, this.updateHandler);
     }
 
     /** A query handler whose result is a list of row. */
@@ -96,7 +96,7 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public Java8CompositeHandler withQueryHandler1(RowListQueryHandler h) {
+    public DslCompositeHandler withQueryHandler1(RowListQueryHandler h) {
         final QueryHandler qh = new QueryHandler() {
                 public QueryResult apply(String sql, List<Parameter> ps)
                     throws SQLException {
@@ -132,7 +132,7 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public <T> Java8CompositeHandler withQueryHandler2(ScalarQueryHandler<T> h) {
+    public <T> DslCompositeHandler withQueryHandler2(ScalarQueryHandler<T> h) {
         final QueryHandler qh = new QueryHandler() {
                 public QueryResult apply(String sql, List<Parameter> ps)
                     throws SQLException {
@@ -164,8 +164,8 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public Java8CompositeHandler withUpdateHandler(UpdateHandler h) {
-        return new Java8CompositeHandler(this.queryDetection, this.queryHandler, h);
+    public DslCompositeHandler withUpdateHandler(UpdateHandler h) {
+        return new DslCompositeHandler(this.queryDetection, this.queryHandler, h);
     }
 
     /** 
@@ -196,7 +196,7 @@ public final class Java8CompositeHandler extends AbstractCompositeHandler {
      * }
      * </pre>
      */
-    public Java8CompositeHandler withUpdateHandler1(CountUpdateHandler h) {
+    public DslCompositeHandler withUpdateHandler1(CountUpdateHandler h) {
         final UpdateHandler uh = new UpdateHandler() {
                 public UpdateResult apply(String sql, List<Parameter> ps) {
                     return new UpdateResult(h.apply(sql, ps));
