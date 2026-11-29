@@ -1,6 +1,10 @@
 package acolyte.jdbc;
 
+import java.sql.SQLException;
+import java.util.List;
 import java.util.Properties;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import static acolyte.jdbc.Driver.Property;
@@ -61,6 +65,27 @@ public final class AcolyteDSL {
      * </pre>
      */
     public static Connection connection(AbstractCompositeHandler<?> h, Property... ps) { return Driver.connection(h, ps); }
+
+    /**
+     * Creates a connection, whose statement will be passed to given handler,
+     * and whose transactions will be passed to given resource handler.
+     *
+     * @param h the statement handler
+     * @param rh the resource handler
+     * @param ps the configuration properties for the new connection
+     * @return a new Acolyte connection
+     */
+    public static Connection connection(AbstractCompositeHandler<?> h,
+                                        ResourceHandler rh,
+                                        Property... ps) {
+        final Properties info = new Properties();
+
+        for (final Property p : ps) {
+            info.put(p.name, p.value);
+        }
+
+        return Driver.connection(h, rh, info);
+    }
 
     /**
      * Creates a connection, managed with given handler.
@@ -197,5 +222,107 @@ public final class AcolyteDSL {
      */
     public static UpdateResult updateResult(int count, RowList<?> keys) {
         return new UpdateResult(count).withGeneratedKeys(keys);
+    }
+
+    /**
+     * Returns a resource handler intercepting transaction commit or rollback.
+     *
+     * @param whenCommit the function handling commit
+     * @param whenRollback the function handling rollback
+     *
+     * <pre>
+     * {@code
+     * import static acolyte.jdbc.AcolyteDSL.connection;
+     * import static acolyte.jdbc.AcolyteDSL.handleStatement;
+     * import static acolyte.jdbc.AcolyteDSL.handleTransaction;
+     *
+     * connection(handleStatement, handleTransaction(con -> {}, con -> {}));
+     * }
+     * </pre>
+     *
+     * @see java.sql.Connection#commit()
+     * @see java.sql.Connection#rollback()
+     */
+    public static ResourceHandler handleTransaction(
+        final Consumer<Connection> whenCommit,
+        final Consumer<Connection> whenRollback) {
+
+        return new ResourceHandler() {
+            public void whenCommitTransaction(Connection con) {
+                whenCommit.accept(con);
+            }
+
+            public void whenRollbackTransaction(Connection con) {
+                whenRollback.accept(con);
+            }
+        };
+    }
+
+    /**
+     * Executes |f| using a debug connection, which passes each executed
+     * query to |printer| and does not answer it.
+     *
+     * @param printer the operation printing each executed query (SQL and parameters)
+     * @param f the function working with the debug connection
+     * @throws SQLException if closing the debug connection fails
+     *
+     * <pre>
+     * {@code
+     * import static acolyte.jdbc.AcolyteDSL.debuging;
+     *
+     * debuging((sql, ps) -> System.out.println(sql), con -> {
+     *   con.prepareStatement("SELECT * FROM Test WHERE id = ?").executeQuery();
+     *   return null;
+     * });
+     * }
+     * </pre>
+     */
+    public static <A> void debuging(
+        final BiConsumer<String, List<StatementHandler.Parameter>> printer,
+        final ConnectionAction<A> f) throws SQLException {
+
+        final java.sql.Connection con = connection(handleQuery((sql, ps) -> {
+            printer.accept(sql, ps);
+            throw DebugException.INSTANCE;
+        }));
+
+        try {
+            f.apply(con);
+        } catch (SQLException e) {
+            if (e.getCause() != DebugException.INSTANCE) throw e;
+        } finally {
+            con.close();
+        }
+    }
+
+    /**
+     * Executes |f| using a debug connection, printing each executed query
+     * to standard output.
+     *
+     * @param f the function working with the debug connection
+     * @throws SQLException if closing the debug connection fails
+     *
+     * @see #debuging(BiConsumer, Function)
+     */
+    public static <A> void debuging(
+        final ConnectionAction<A> f) throws SQLException {
+
+        debuging((sql, ps) -> System.out.println(
+                      "Executed query: " + sql + ", " + ps), f);
+    }
+
+    /**
+     * Function working with a JDBC connection, able to throw {@link SQLException}.
+     */
+    public static interface ConnectionAction<A> {
+        A apply(java.sql.Connection con) throws SQLException;
+    }
+
+    private static final class DebugException extends RuntimeException {
+        static final DebugException INSTANCE = new DebugException();
+
+        private DebugException() {
+            super(null, null, false, false);
+        }
     }
 }
