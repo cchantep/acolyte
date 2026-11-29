@@ -16,6 +16,11 @@ val playJdbc = new PlayJdbc(jdbcScala).project
 
 val jdbcMcp = JdbcMcp.project.dependsOn(jdbcDriver)
 
+// Datastore
+val datastoreDriver = DatastoreDriver.project
+
+val datastoreDsl = new DatastoreDsl(datastoreDriver).project
+
 // ReactiveMongo
 val rm = new ReactiveMongo()
 val reactiveMongoCoreAkka = rm.akkaCoreProject
@@ -53,4 +58,4 @@ lazy val root = Project(id = "acolyte", base = file("."))
     jdbcMcp
   )
   .disablePlugins(HighlightExtractorPlugin, ScaladocExtractorPlugin)
-  .aggregate(playJdbc, jdbcDsl, playReactiveMongo)
+  .aggregate(playJdbc, jdbcDsl, datastoreDriver, datastoreDsl, playReactiveMongo)
