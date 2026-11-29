@@ -43,10 +43,10 @@ EOF
 }
 
 if [ "_$JAVA_MODULES" = "_" ]; then
-  JAVA_MODULES="jdbc-driver"
+  JAVA_MODULES="jdbc-driver datastore-driver"
 fi
 
-EXTRA_JAVA_MODULES="jdbc-dsl"
+EXTRA_JAVA_MODULES="jdbc-dsl datastore-dsl"
 
 if [ "_$SCALA_MODULES" = "_" ]; then
   SCALA_MODULES="jdbc-scala reactive-mongo-core-akka reactive-mongo-core-pekko reactive-mongo-akka reactive-mongo-pekko play-jdbc play-reactive-mongo"
