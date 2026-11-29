@@ -32,6 +32,7 @@ val playReactiveMongo = rm.playProject
 lazy val studio = (sbt.project in file("studio")).settings(
   autoScalaLibrary := false,
   crossPaths := false,
+  crossVersion := CrossVersion.disabled,
   resolvers += "Tatami Releases".at(
     "https://raw.github.com/cchantep/tatami/master/releases"
   ),

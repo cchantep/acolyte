@@ -13,6 +13,7 @@ object JdbcDriver {
       autoScalaLibrary := false,
       crossScalaVersions := Seq(scalaVersion.value),
       crossPaths := false,
+      crossVersion := CrossVersion.disabled,
       scalacOptions ~= {
         _.filterNot(o => o.startsWith("-Y") || o.startsWith("-W"))
       },

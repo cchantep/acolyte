@@ -11,6 +11,7 @@ class DatastoreDsl(datastoreDriver: Project) {
         Test / javacOptions ++= Seq("-Xlint:unchecked", "-Xlint:deprecation"),
         autoScalaLibrary := false,
         crossPaths := false,
+        crossVersion := CrossVersion.disabled,
         libraryDependencies ++= {
           if (scalaBinaryVersion.value == "3") {
             Seq("org.scala-lang" % "scala3-library_3" % scalaVersion.value % Test)
