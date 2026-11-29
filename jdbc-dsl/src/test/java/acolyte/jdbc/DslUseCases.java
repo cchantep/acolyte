@@ -9,17 +9,14 @@ import static acolyte.jdbc.RowLists.rowList3;
 import static acolyte.jdbc.RowLists.intList;
 import static acolyte.jdbc.RowList.Column;
 
-import static acolyte.jdbc.AcolyteDSL.handleStatement;
-import static acolyte.jdbc.AcolyteDSL.handleQuery2;
-import static acolyte.jdbc.AcolyteDSL.handleQuery;
-import static acolyte.jdbc.AcolyteDSL.connection;
+import static acolyte.jdbc.AcolyteDSL.*;
 
 /**
  * Use cases for testing.
  *
  * @author Cedric Chantepie
  */
-final class Java8UseCases {
+final class DslUseCases {
     /**
      * Use case #1
      */
@@ -30,7 +27,7 @@ final class Java8UseCases {
             "jdbc:acolyte:anything-you-want?handler=handler1";
 
         // Prepare handler
-        final Java8CompositeHandler handler = handleStatement.
+        final DslCompositeHandler handler = handleStatement.
             withQueryDetection("^SELECT ", // regex test from beginning
                                "EXEC that_proc"). // second detection regex
             withUpdateHandler1((sql, ps) -> {
@@ -71,10 +68,9 @@ final class Java8UseCases {
      * Use case #2 - Columns definition
      */
     public static java.sql.Connection useCase2() throws SQLException {
-        final String jdbcUrl =
-            "jdbc:acolyte:anything-you-want?handler=handler2";
+        final String jdbcUrl = "jdbc:acolyte:anything-you-want?handler=handler2";
 
-        final Java8CompositeHandler handler = handleStatement.
+        final DslCompositeHandler handler = handleStatement.
             withQueryDetection("^SELECT ").
             withQueryHandler1((sql, ps) ->
                               rowList3(Column(String.class, "str"),
@@ -97,7 +93,7 @@ final class Java8UseCases {
         final String jdbcUrl =
             "jdbc:acolyte:anything-you-want?handler=handler3";
 
-        final Java8CompositeHandler handler =
+        final DslCompositeHandler handler =
             handleStatement.withQueryDetection("^SELECT ").
             withQueryHandler((sql, ps) -> {
                     if (ps.size() == 1 && "id".equals(ps.get(0).right)) {
@@ -133,4 +129,4 @@ final class Java8UseCases {
     public static java.sql.Connection useCase5() {
         return connection(handleStatement.withUpdateHandler((sql, ps) -> UpdateResult.One.withGeneratedKeys(intList().append(100))));
     }
-} // end of class Java8UseCases
+} // end of class DslUseCases

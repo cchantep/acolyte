@@ -8,7 +8,7 @@ ThisBuild / organization := "org.eu.acolyte"
 // JDBC
 val jdbcDriver = JdbcDriver.project
 
-val jdbcJava8 = new JdbcJava8(jdbcDriver).project
+val jdbcDsl = new JdbcDsl(jdbcDriver).project
 
 val jdbcScala = new JdbcScala(jdbcDriver).project
 
@@ -40,14 +40,6 @@ lazy val studio = (sbt.project in file("studio")).settings(
 )
 
 // Aggregation
-val versionVariant = if (isJavaAtLeast("1.7")) "-j7p" else ""
-
-val javaVersion = {
-  if (isJavaAtLeast("1.8")) "1.8"
-  else if (isJavaAtLeast("1.7")) "1.7"
-  else "1.6"
-}
-
 lazy val root = Project(id = "acolyte", base = file("."))
   .settings(Publish.settings)
   .aggregate(
@@ -61,8 +53,4 @@ lazy val root = Project(id = "acolyte", base = file("."))
     jdbcMcp
   )
   .disablePlugins(HighlightExtractorPlugin, ScaladocExtractorPlugin)
-  .configure { p =>
-    if (isJavaAtLeast("1.8")) {
-      p.aggregate(playJdbc, jdbcJava8, playReactiveMongo)
-    } else p
-  }
+  .aggregate(playJdbc, jdbcDsl, playReactiveMongo)
