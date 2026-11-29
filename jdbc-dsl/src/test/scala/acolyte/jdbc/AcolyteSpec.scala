@@ -10,7 +10,7 @@ object AcolyteSpec extends org.specs2.mutable.Specification {
   sequential
 
   "Scala use case #1" should {
-    val con = Java8UseCases.useCase1
+    val con = DslUseCases.useCase1
 
     "return 2 for DELETE statement" in {
       con.prepareStatement("DELETE * FROM table").executeUpdate() must_=== 2
@@ -66,7 +66,7 @@ object AcolyteSpec extends org.specs2.mutable.Specification {
   }
 
   "Scala use case #2" should {
-    val con = Java8UseCases.useCase2
+    val con = DslUseCases.useCase2
 
     "throw exception for update statement" in {
       con
@@ -142,7 +142,7 @@ object AcolyteSpec extends org.specs2.mutable.Specification {
   }
 
   "Scala use case #3" should {
-    val con = Java8UseCases.useCase3
+    val con = DslUseCases.useCase3
 
     "return expected result with 1 parameter" in {
       lazy val s = con.prepareStatement("SELECT * FROM table WHERE id = ?")
@@ -179,7 +179,7 @@ object AcolyteSpec extends org.specs2.mutable.Specification {
   }
 
   "Scala use case #4" should {
-    val con = Java8UseCases.useCase4
+    val con = DslUseCases.useCase4
 
     "return expected boolean result" in {
       lazy val s = con.prepareStatement("SELECT * FROM table")
@@ -231,7 +231,7 @@ object AcolyteSpec extends org.specs2.mutable.Specification {
   }
 
   "Scala use case #5" should {
-    val con = Java8UseCases.useCase5
+    val con = DslUseCases.useCase5
 
     "return expected boolean result" in {
       lazy val s = con.prepareStatement("INSERT INTO table(x) VALUE('y')")
