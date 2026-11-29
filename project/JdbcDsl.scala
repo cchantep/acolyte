@@ -12,7 +12,8 @@ class JdbcDsl(jdbcDriver: Project) {
         Test / javacOptions ++= Seq("-Xlint:unchecked", "-Xlint:deprecation"),
         autoScalaLibrary := false,
         libraryDependencies += "org.specs2" %% "specs2-core" % specsVer.value % Test,
-        crossPaths := false
+        crossPaths := false,
+        crossVersion := CrossVersion.disabled
       )
       .dependsOn(sbt.projectToLocalProject(jdbcDriver))
 
