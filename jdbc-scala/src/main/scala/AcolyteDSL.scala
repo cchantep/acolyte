@@ -355,7 +355,7 @@ final class ScalaCompositeHandler(
    *   _ match {
    *     case UpdateExecution(
    *       "INSERT INTO Country (code, name) VALUES (?, ?)",
-   *       P(_/*code*/) :: P(_/*name*/) :: Nil) => 1 // update count
+   *       P(_) :: P(_) :: Nil) => 1 // update count
    *
    *     case _ => otherResult
    *   }

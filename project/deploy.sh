@@ -67,7 +67,7 @@ OUT="target/out/jvm"
 
 # Full Scala versions (as in `crossScalaVersions`)
 if [ "_$SCALA_VERSIONS" = "_" ]; then
-  SCALA_VERSIONS="2.12.20 2.13.18 3.4.3"
+  SCALA_VERSIONS="2.12.20 2.13.18 3.3.9"
 fi
 
 BASES=""

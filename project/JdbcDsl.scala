@@ -10,8 +10,10 @@ class JdbcDsl(jdbcDriver: Project) {
         name := "jdbc-dsl",
         // javacOptions in := Seq("-source", "1.8", "-target", "1.8"),
         Test / javacOptions ++= Seq("-Xlint:unchecked", "-Xlint:deprecation"),
-        autoScalaLibrary := false,
-        libraryDependencies += "org.specs2" %% "specs2-core" % specsVer.value % Test,
+        autoScalaLibrary := scalaBinaryVersion.value == "3",
+        libraryDependencies +=
+          ("org.specs2" %% "specs2-core" % specsVer.value % Test)
+            .exclude("org.scala-lang" %% "scala3-library"),
         crossPaths := false,
         crossVersion := CrossVersion.disabled
       )
