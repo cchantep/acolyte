@@ -13,11 +13,13 @@ class DatastoreDsl(datastoreDriver: Project) {
         crossPaths := false,
         libraryDependencies ++= {
           if (scalaBinaryVersion.value == "3") {
-            Seq("org.scala-lang" % "scala3-library_3" % scalaVersion.value % Test)
+            Seq(
+              "org.scala-lang" % "scala3-library_3" % scalaVersion.value % Test
+            )
           } else Seq.empty[ModuleID]
         },
         libraryDependencies ++= Seq(
-          "com.google.cloud" % "google-cloud-datastore" % "3.11.0" % Provided,
+          "com.google.cloud" % "google-cloud-datastore" % "3.12.0" % Provided,
           "com.googlecode.objectify" % "objectify" % "6.1.4" % Test,
           "org.specs2" %% "specs2-core" % specsVer.value % Test
         )
