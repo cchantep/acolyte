@@ -17,7 +17,7 @@ ThisBuild / scalaVersion := "2.12.20"
 ThisBuild / crossScalaVersions := Seq(
   scalaVersion.value,
   "2.13.18",
-  "3.4.3"
+  "3.3.9"
 )
 
 crossVersion := CrossVersion.binary
