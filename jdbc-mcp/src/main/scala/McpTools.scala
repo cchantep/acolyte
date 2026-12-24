@@ -103,7 +103,7 @@ object McpTools {
       DriverRegistryEntry(
         "jdbc:h2:",
         "org.h2.Driver",
-        "com.h2database:h2:2.5.252"
+        "com.h2database:h2:2.6.260"
       ),
       DriverRegistryEntry(
         "jdbc:sqlite:",
